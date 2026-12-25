@@ -1,0 +1,61 @@
+{
+  "contentrating": "Everyone",
+  "description": "Comic-accurate interactive 10-second looping live wallpaper inspired by Uncanny X-Men #141 ('Days of Future Past'). Features cursor-tracking Sentinel searchlights, rain, ash, comic Ben-Day halftone shader, and interactive SNIKT! claw slashes.",
+  "file": "index.html",
+  "general": {
+    "properties": {
+      "clickfx": {
+        "index": 0,
+        "options": [
+          { "label": "SNIKT! Claw Slash", "value": "claw" },
+          { "label": "Cyclops Optic Blast", "value": "optic" },
+          { "label": "Sentinel Lock-On", "value": "scan" }
+        ],
+        "order": 100,
+        "text": "Click Effect",
+        "type": "combo",
+        "value": "claw"
+      },
+      "halftone": {
+        "index": 1,
+        "max": 1,
+        "min": 0,
+        "order": 101,
+        "precision": 2,
+        "step": 0.05,
+        "text": "Ben-Day Halftone",
+        "type": "slider",
+        "value": 0.45
+      },
+      "rain": {
+        "index": 2,
+        "max": 1,
+        "min": 0,
+        "order": 102,
+        "precision": 2,
+        "step": 0.05,
+        "text": "Rain Intensity",
+        "type": "slider",
+        "value": 0.7
+      },
+      "cursortrack": {
+        "index": 3,
+        "order": 103,
+        "text": "Sentinel Tracks Cursor",
+        "type": "bool",
+        "value": true
+      },
+      "sound": {
+        "index": 4,
+        "order": 104,
+        "text": "Sound Effects",
+        "type": "bool",
+        "value": false
+      }
+    }
+  },
+  "preview": "assets/xmen-dofp-base.png",
+  "tags": ["Comics", "Sci-Fi", "Dark", "Interactive"],
+  "title": "X-Men: Days of Future Past (#141)",
+  "type": "web"
+}

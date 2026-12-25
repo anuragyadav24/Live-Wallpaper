@@ -1,0 +1,326 @@
+:root {
+  --ink: #0a0b0e;
+  --paper: #f2e8cf;
+  --crimson: #e02424;
+  --crimson-glow: #ff3b3b;
+  --gold: #f5b700;
+  --slate: #1c2430;
+  --steel: #7c8b9e;
+  --panel-bg: rgba(11, 13, 19, 0.86);
+  --border: #0a0b0e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07080b;
+  font-family: "Impact", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #07080b;
+}
+
+#wallpaper {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* Auto-fade UI elements for clean desktop wallpaper viewing */
+.fade-ui {
+  transition: opacity 0.4s ease, transform 0.25s ease;
+}
+
+body.ui-idle .fade-ui {
+  opacity: 0.14;
+}
+
+body.ui-idle .fade-ui:hover {
+  opacity: 1;
+}
+
+/* Comic issue corner stamp */
+#issue-badge {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 6px;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.badge-issue {
+  background: var(--crimson);
+  color: #fff;
+  padding: 2px 6px;
+  border: 1.5px solid var(--ink);
+  font-size: 12px;
+}
+
+.badge-label {
+  font-weight: 700;
+}
+
+/* Minimal toggle button */
+#hud-toggle {
+  position: fixed;
+  bottom: 18px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  background: var(--panel-bg);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink), inset 0 0 0 1px rgba(245, 183, 0, 0.4);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  z-index: 30;
+  backdrop-filter: blur(8px);
+}
+
+#hud-toggle:hover {
+  background: rgba(24, 28, 38, 0.94);
+  color: var(--gold);
+  transform: translate(-1px, -1px);
+}
+
+.toggle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--crimson-glow);
+  box-shadow: 0 0 8px var(--crimson-glow);
+}
+
+/* Collapsible HUD panel */
+#hud {
+  position: fixed;
+  bottom: 58px;
+  right: 20px;
+  width: 318px;
+  padding: 14px;
+  background: var(--panel-bg);
+  color: var(--paper);
+  border: 2.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  backdrop-filter: blur(12px);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#hud.hud-collapsed {
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  pointer-events: none;
+}
+
+.hud-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-header {
+  justify-content: space-between;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 8px;
+}
+
+.hud-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.x-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-family: "Impact", sans-serif;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.hud-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--steel);
+}
+
+.hud-btn {
+  padding: 5px 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--paper);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.hud-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--gold);
+}
+
+.hud-btn.active {
+  border-color: var(--crimson-glow);
+  color: #fff;
+  background: rgba(224, 36, 36, 0.25);
+}
+
+.hud-btn-primary {
+  background: var(--crimson);
+  border-color: var(--ink);
+  color: #fff;
+  min-width: 58px;
+}
+
+.hud-btn-primary:hover {
+  background: var(--crimson-glow);
+}
+
+#scrubber {
+  flex: 1;
+  accent-color: var(--crimson-glow);
+  cursor: pointer;
+  height: 5px;
+}
+
+.hud-group {
+  justify-content: space-between;
+}
+
+.hud-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--steel);
+}
+
+.hud-pills {
+  display: flex;
+  gap: 5px;
+}
+
+.pill {
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--paper);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+}
+
+.pill.active {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.hud-sliders {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.hud-slider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--steel);
+}
+
+.hud-slider input[type="range"] {
+  width: 170px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.hud-footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle fading hint */
+#hint {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  background: rgba(10, 11, 14, 0.72);
+  color: rgba(242, 232, 207, 0.88);
+  border: 1.5px solid rgba(245, 183, 0, 0.35);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  backdrop-filter: blur(6px);
+}
+
+#hint.hint-visible {
+  opacity: 1;
+}
+
+#hint strong {
+  color: var(--gold);
+}

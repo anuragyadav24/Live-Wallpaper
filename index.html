@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X-Men: Days of Future Past (#141) — 3D Three.js Live Wallpaper</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="wallpaper" aria-label="3D Three.js X-Men Days of Future Past live wallpaper"></canvas>
+
+    <!-- Subtle corner comic issue stamp -->
+    <div id="issue-badge" class="fade-ui" aria-hidden="true" style="opacity:0.62;transform:scale(0.88);transform-origin:top left;">
+      <span class="badge-issue">#141</span>
+      <span class="badge-label">SECTOR 141 // 3D</span>
+    </div>
+
+    <!-- Collapsible minimalist HUD -->
+    <button id="hud-toggle" class="fade-ui" type="button" title="Toggle controls (H)">
+      <span class="toggle-dot"></span>
+      CONTROLS
+    </button>
+
+    <aside id="hud" class="hud-collapsed" aria-label="Wallpaper controls">
+      <div class="hud-row hud-header">
+        <div class="hud-title">
+          <span class="x-emblem">X</span>
+          <span>DOFP 3D • 10s LOOP</span>
+        </div>
+        <span id="time-readout" class="hud-time">0.0s / 10.0s</span>
+      </div>
+
+      <div class="hud-row hud-timeline">
+        <button id="btn-play" class="hud-btn hud-btn-primary" type="button" title="Play / Pause (Space)">
+          PAUSE
+        </button>
+        <input
+          id="scrubber"
+          type="range"
+          min="0"
+          max="10000"
+          step="16"
+          value="0"
+          aria-label="10-second loop timeline"
+        />
+      </div>
+
+      <div class="hud-row hud-group">
+        <span class="hud-label">CLICK FX</span>
+        <div class="hud-pills" role="group" aria-label="Click effect mode">
+          <button class="pill active" data-fx="claw" type="button">SNIKT!</button>
+          <button class="pill" data-fx="optic" type="button">OPTIC</button>
+          <button class="pill" data-fx="scan" type="button">SCAN</button>
+        </div>
+      </div>
+
+      <div class="hud-row hud-sliders">
+        <label class="hud-slider">
+          <span>BLOOM</span>
+          <input id="opt-bloom" type="range" min="0" max="1.6" step="0.05" value="0.65" />
+        </label>
+        <label class="hud-slider">
+          <span>RAIN</span>
+          <input id="opt-rain" type="range" min="0" max="1" step="0.05" value="0.78" />
+        </label>
+      </div>
+
+      <div class="hud-row hud-footer">
+        <button id="btn-sound" class="hud-btn" type="button" title="Toggle Web Audio FX (M)">
+          SOUND: OFF
+        </button>
+        <button id="btn-patrol" class="hud-btn active" type="button" title="Toggle cursor tracking vs pure 10s patrol">
+          CURSOR TRACK: ON
+        </button>
+        <button id="btn-fullscreen" class="hud-btn" type="button" title="Fullscreen (F)">
+          FULLSCREEN
+        </button>
+      </div>
+    </aside>
+
+    <div id="hint" class="hint-visible" aria-hidden="true">
+      Move cursor to steer camera &amp; Sentinel • Click for <strong>SNIKT!</strong> • Press <strong>H</strong> for controls
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
